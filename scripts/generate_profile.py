@@ -230,15 +230,15 @@ def build_svg(theme_name: str, years: int, days_left: int, stats: dict) -> str:
     panel_lines = []
     panel_lines.append(f'<tspan x="{RX}" y="99">{esc(USERNAME)}</tspan> -——————————————————————————————————————————————-—-')
     panel_lines.append(f'<tspan x="{RX}" y="121">{row("OS", "Windows 11, Linux", 22)}</tspan>')
-    panel_lines.append(f'<tspan x="{RX}" y="143">{row("Distros", "Ubuntu, Mint, Fedora", 16)}</tspan>')
+    panel_lines.append(f'<tspan x="{RX}" y="143">{row("Distros", "Ubuntu, Mint", 16)}</tspan>')
     panel_lines.append(f'<tspan x="{RX}" y="165">{row("IDE", "Vscode, N++, VIM, Android Studio", 22)}</tspan>')
     panel_lines.append(f'<tspan x="{RX}" y="198">{row("Languages", "HTML, CSS, JS, TS", 12, sub="Frontend")}</tspan>')
     panel_lines.append(f'<tspan x="{RX}" y="220">{row("Languages", "C++, C#, Python, Java, SQL", 7, sub="Backend")}</tspan>')
     panel_lines.append(f'<tspan x="{RX}" y="242">{row("Languages", "English, Afrikaans", 3, sub="Real")}</tspan>')
 
     panel_lines.append(f'<tspan x="{RX}" y="264">- About Me</tspan> -——————————————————————————————————————————————-—-')
-    panel_lines.append(f'<tspan x="{RX}" y="286">{row("Hobbies", "Game Modding, Game Developing, Pixel Art", 8, sub="Night")}</tspan>')
-    panel_lines.append(f'<tspan x="{RX}" y="308">{row("Hobbies", "Hiking, Cycling, Writing, Reading", 11, sub="Day")}</tspan>')
+    panel_lines.append(f'<tspan x="{RX}" y="286">{row("Studying", "BSc IT, Eduvos (class of 2027)", 12)}</tspan>')
+    panel_lines.append(f'<tspan x="{RX}" y="308">{row("Hobbies", "Making games, Gardening, Tutoring", 12)}</tspan>')
     panel_lines.append(f'<tspan x="{RX}" y="330">{row("Age", age_value, 11, sub="Lifespan")}</tspan>')
 
     panel_lines.append(f'<tspan x="{RX}" y="352">- Contact</tspan> -——————————————————————————————————————————————-—-')
@@ -303,7 +303,7 @@ def main():
     for theme_name in THEMES:
         svg = build_svg(theme_name, years, days_left, stats)
         path = os.path.join(OUT_DIR, f"profile-{theme_name}.svg")
-        with open(path, "w") as f:
+        with open(path, "w", encoding="utf-8") as f:
             f.write(svg)
         print(f"wrote {path}")
 
